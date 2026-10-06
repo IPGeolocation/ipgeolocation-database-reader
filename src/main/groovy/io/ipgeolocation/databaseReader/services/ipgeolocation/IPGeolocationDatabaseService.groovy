@@ -15,7 +15,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
 import org.springframework.util.Assert
 
-import javax.annotation.PostConstruct
+import jakarta.annotation.PostConstruct
 
 import static com.google.common.base.Strings.isNullOrEmpty
 import static java.util.Objects.isNull

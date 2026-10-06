@@ -2,7 +2,7 @@ package io.ipgeolocation.databaseReader.databases.common
 
 import groovy.transform.CompileStatic
 
-import javax.servlet.http.HttpServletRequest
+import jakarta.servlet.http.HttpServletRequest
 
 import static com.google.common.base.Preconditions.checkNotNull
 

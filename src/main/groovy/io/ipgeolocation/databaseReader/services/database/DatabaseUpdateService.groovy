@@ -16,7 +16,7 @@ import org.springframework.scheduling.support.CronTrigger
 import org.springframework.stereotype.Service
 import org.springframework.util.Assert
 
-import javax.annotation.PostConstruct
+import jakarta.annotation.PostConstruct
 import java.nio.file.Files
 import java.nio.file.Paths
 import java.nio.file.StandardCopyOption
