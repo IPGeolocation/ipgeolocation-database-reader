@@ -101,6 +101,11 @@
 				<groupId>org.codehaus.gmavenplus</groupId>
 				<artifactId>gmavenplus-plugin</artifactId>
 				<version>5.1.0</version>
+				<configuration>
+					<!-- Spring Framework 6.1+ dropped the debug-info fallback for parameter
+					     names, so unannotated query-parameter binding needs -parameters -->
+					<parameters>true</parameters>
+				</configuration>
 				<executions>
 					<execution>
 						<goals>
