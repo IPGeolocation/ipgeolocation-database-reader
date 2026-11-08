@@ -5,21 +5,21 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.1.2</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>io.ipgeolocation</groupId>
 	<artifactId>ipgeolocation-database-reader</artifactId>
-	<version>2.0.2</version>
+	<version>2.0.3</version>
 	<packaging>war</packaging>
 	<name>ipgeolocation-database-reader</name>
 	<description>ipgeolocation.io Database Reader</description>
 	<properties>
 		<java.version>21</java.version>
 		<!-- Security pins: newer than the versions Spring Boot 4.1.1 manages -->
-		<tomcat.version>11.0.26</tomcat.version>
+		<tomcat.version>11.0.27</tomcat.version>
 		<log4j2.version>2.26.1</log4j2.version>
-		<jackson-bom.version>3.1.7</jackson-bom.version>
+		<jackson-bom.version>3.1.8</jackson-bom.version>
 	</properties>
 	<profiles>
 		<profile>

@@ -1,8 +1,12 @@
 # ipgeolocation.io Database Reader
 
-This is a step-by-step guide on how to deploy the ipgeolocation-database-reader-2.0.2.war Java API and consume API responses.
+This is a step-by-step guide on how to deploy the ipgeolocation-database-reader-2.0.3.war Java API and consume API responses.
 
 ## What's New
+
+### 2.0.3
+- **Dependency refresh**: Spring Boot 4.1.2 (Spring Framework 7.0.10) and Tomcat 11.0.27, with jackson-databind 3.1.8 (addresses CVE-2026-110879). No functional change from 2.0.2; all API responses verified byte for byte identical.
+- Scanned with Anchore Grype: 0 known vulnerabilities.
 
 ### 2.0.2
 - **Security upgrade**: migrated to Spring Boot 4.1.1 (Spring Framework 7.0.9) on Java 21. All 105 known vulnerabilities previously reported against the 2.0.1 dependency set are resolved -- 9 Critical, 40 High, 42 Medium and 14 Low. Verified with Anchore Grype 0.120.0: the 2.0.1-era build reports 105 findings, this build reports 0.
@@ -23,7 +27,7 @@ This is a step-by-step guide on how to deploy the ipgeolocation-database-reader-
 - JDK 21 or later (This reader is built targeting Java 21 and tested on JDK 21 and JDK 25).
 - For CSV databases, at least 4-8 GB RAM (for smaller CSV databases) and maximum 16 GB RAM for larger databases like DB-IV, DB-VI, and DB-VII.
 - For MMDB databases, at least 2-4 GB RAM only.
-- ipgeolocation-database-reader-2.0.2.war provided with this archive.
+- ipgeolocation-database-reader-2.0.3.war provided with this archive.
 
 ## Basic Usage
 
@@ -62,9 +66,9 @@ Follow the steps below (commands against each step are also provided) to deploy 
       - It's default value is `true` and can be skipped from configuration.
 - Run the WAR file (if you placed config file at default path `~/conf/ipgeolocation`)
     ```bash
-    java -jar -Xms6G -Xmx10G /path/to/ipgeolocation-database-reader-2.0.2.war
+    java -jar -Xms6G -Xmx10G /path/to/ipgeolocation-database-reader-2.0.3.war
     ```  
-    Note: Use -Xms<ram_size1> flag to set the minimum RAM and -Xmx<ram_size2> to set the maximum RAM to be allocated to execute the 'ipgeolocation-database-reader-2.0.2.war' application.
+    Note: Use -Xms<ram_size1> flag to set the minimum RAM and -Xmx<ram_size2> to set the maximum RAM to be allocated to execute the 'ipgeolocation-database-reader-2.0.3.war' application.
     Note: ram_size1 is the minimum RAM, and ram_size2 is the maximum RAM allocated to the application.
     Note: You can deploy the WAR file in an embedded container like Apache Tomcat as well.
 
@@ -76,7 +80,7 @@ The database reader will download the latest database and load it in-memory whil
 
 By default, the database reader will look at `~/conf/ipgeolocation/database-reader-config.yaml` path for the YAML file. You can provide the YAML configurations from your custom location as well. Let's assume that you've created the YAML configurations at `/etc/ipgeolocation/ipgeo-db-reader-conf.yaml`. Here is how you can pass it to the database reader:
 ```bash
-java -Dspring.config.import=file:/etc/ipgeolocation/ipgeo-db-reader-conf.yaml -jar -Xms6G -Xmx10G /path/to/ipgeolocation-database-reader-2.0.2.war
+java -Dspring.config.import=file:/etc/ipgeolocation/ipgeo-db-reader-conf.yaml -jar -Xms6G -Xmx10G /path/to/ipgeolocation-database-reader-2.0.3.war
 ```
 
 ### For Windows
@@ -116,9 +120,9 @@ mkdir conf\ipgeolocation
       - It's default value is `true` and can be skipped from configuration.
 - Run the WAR file
     ```bash
-    java -jar -Xms4G -Xmx4G -Dspring.config.import=file:C:\\conf\\ipgeolocation\\database-reader-config.yml C:\path\to\ipgeolocation-database-reader-2.0.2.war
+    java -jar -Xms4G -Xmx4G -Dspring.config.import=file:C:\\conf\\ipgeolocation\\database-reader-config.yml C:\path\to\ipgeolocation-database-reader-2.0.3.war
     ```  
-    Note: Use -Xms<ram_size1> flag to set the minimum RAM and -Xmx<ram_size2> to set the maximum RAM to be allocated to execute the 'ipgeolocation-database-reader-2.0.2.war' application.
+    Note: Use -Xms<ram_size1> flag to set the minimum RAM and -Xmx<ram_size2> to set the maximum RAM to be allocated to execute the 'ipgeolocation-database-reader-2.0.3.war' application.
     Note: ram_size1 is the minimum RAM, and ram_size2 is the maximum RAM allocated to the application.
     Note: You can deploy the WAR file in an embedded container like Apache Tomcat as well.
 
@@ -129,7 +133,7 @@ The database reader will download the latest database and load it in-memory whil
 Another way is not create a YAML file and provide the configurations as the command-line arguments to the `war` file. Here is how you can do that:
 
 ```bash
-java -Dipgeolocation.database.workingDirectory=/etc/ipgeolocation -Dipgeolocation.database.apiKey=YOUR_API_KEY -Dipgeolocation.database.version=DB-VII -Dipgeolocation.database.updateInterval=week -Dipgeolocation.database.type=mmdb -Dipgeolocation.database.autoFetchAndUpdate=false -jar -Xms6G -Xmx10G /path/to/ipgeolocation-database-reader-2.0.2.war
+java -Dipgeolocation.database.workingDirectory=/etc/ipgeolocation -Dipgeolocation.database.apiKey=YOUR_API_KEY -Dipgeolocation.database.version=DB-VII -Dipgeolocation.database.updateInterval=week -Dipgeolocation.database.type=mmdb -Dipgeolocation.database.autoFetchAndUpdate=false -jar -Xms6G -Xmx10G /path/to/ipgeolocation-database-reader-2.0.3.war
 ```
 
 ## How to Get IP Geolocation
