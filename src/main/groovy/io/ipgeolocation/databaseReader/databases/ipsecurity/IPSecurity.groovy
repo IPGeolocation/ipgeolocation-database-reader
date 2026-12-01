@@ -8,13 +8,15 @@ import groovy.transform.ToString
 @CompileStatic
 @ToString(includeFields = true)
 class IPSecurity {
-    final String ipAddress
+    final String startIpAddress
+    final String endIpAddress
     final Integer threatScore
     final String proxyType, isTor, isProxy, isAnonymous, isKnownAttacker, isBot, isSpam
 
-    IPSecurity(String ipAddress, Integer threatScore, String isProxy, String proxyType, String isTor,
-               String isAnonymous, String isKnownAttacker, String isBot, String isSpam) {
-        this.ipAddress = ipAddress
+    IPSecurity(String startIpAddress, String endIpAddress, Integer threatScore, String isProxy, String proxyType,
+               String isTor, String isAnonymous, String isKnownAttacker, String isBot, String isSpam) {
+        this.startIpAddress = startIpAddress
+        this.endIpAddress = endIpAddress
         this.threatScore = threatScore
         this.isProxy = isProxy
         this.proxyType = proxyType
@@ -23,6 +25,10 @@ class IPSecurity {
         this.isKnownAttacker = isKnownAttacker
         this.isBot = isBot
         this.isSpam = isSpam
+    }
+
+    Boolean isIPv6() {
+        startIpAddress instanceof Inet6Address
     }
 
     @MaxMindDbConstructor
@@ -34,7 +40,7 @@ class IPSecurity {
             @MaxMindDbParameter(name = "is_anonymous") String isAnonymous,
             @MaxMindDbParameter(name = "is_known_attacker") String isKnownAttacker,
             @MaxMindDbParameter(name = "is_bot") String isBot,
-            @MaxMindDbParameter(name = "isSpam") String isSpam) {
-        this(null, threatScore, isProxy, proxyType, isTor, isAnonymous, isKnownAttacker, isBot, isSpam)
+            @MaxMindDbParameter(name = "is_spam") String isSpam) {
+        this(null,null, threatScore, isProxy, proxyType, isTor, isAnonymous, isKnownAttacker, isBot, isSpam)
     }
 }

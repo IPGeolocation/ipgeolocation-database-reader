@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
 
-import javax.servlet.http.HttpServletRequest
+import jakarta.servlet.http.HttpServletRequest
 
 import static com.google.common.base.Strings.isNullOrEmpty
 import static com.google.common.base.Strings.nullToEmpty
@@ -72,7 +72,7 @@ class IPGeolocationController {
         ResponseEntity<?> responseEntity
         Map<String, Object> responseMap = [:]
 
-        if (isNull(ipList)) {
+        if (isNull(ipList) || isNull(ipList.ips) || ipList.ips.isEmpty()) {
             responseMap.put("status", HttpStatus.BAD_REQUEST)
             responseMap.put("message", "Provide a list of IP addresses to lookup bulk IP geolocations.")
         } else if (ipList.ips.size() > 50) {
